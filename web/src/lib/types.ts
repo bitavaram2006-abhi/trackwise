@@ -57,7 +57,7 @@ export interface RiskAssessment {
 }
 
 export interface ParsedMilestone {
-  name: string;
-  location: string;
-  time: string;
+  name: string | null;
+  locationName: string | null;
+  time: string | null;
 }
