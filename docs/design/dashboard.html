@@ -1,0 +1,792 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackWise — Shipment Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-ontime-bg': '#ECFDF5',
+        'status-ontime-text': '#065F46',
+        'status-ontime-dot': '#10B981',
+        'status-atrisk-bg': '#FFFBEB',
+        'status-atrisk-text': '#92400E',
+        'status-atrisk-dot': '#F59E0B',
+        'status-delayed-bg': '#FEF2F2',
+        'status-delayed-text': '#991B1B',
+        'status-delayed-dot': '#EF4444',
+        'status-delivered-bg': '#EFF6FF',
+        'status-delivered-text': '#1E40AF',
+        'status-delivered-dot': '#3B82F6',
+        'tag-simulated-bg': '#F3F4F6',
+        'tag-simulated-text': '#4B5563',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2DFFF',
+        'light-on-secondary-container': '#140F54',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCC',
+        'light-on-tertiary-container': '#351000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B24',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DCD8E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FF',
+        'light-surface-container': '#F0ECF9',
+        'light-surface-container-high': '#EAE6F4',
+        'light-surface-container-highest': '#E4E1EE',
+        'light-on-surface': '#1B1B24',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFC',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13121B',
+        'dark-on-background': '#E4E1EE',
+        'dark-surface': '#13121B',
+        'dark-surface-dim': '#13121B',
+        'dark-surface-bright': '#393842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1B1B24',
+        'dark-surface-container': '#1F1F28',
+        'dark-surface-container-high': '#2A2933',
+        'dark-surface-container-highest': '#35343E',
+        'dark-on-surface': '#E4E1EE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#E4E1EE',
+        'dark-inverse-on-surface': '#302F39',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center rounded-DEFAULT bg-light-primary p-gutter-xs text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+        </span>
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">TrackWise</span>
+      </div>
+      <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" class="inline-flex items-center justify-center rounded-DEFAULT border border-light-outline-variant p-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 p-gutter-lg justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="inline-flex items-center justify-center rounded-DEFAULT bg-light-primary p-gutter-sm text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">TrackWise</span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Control Tower</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm rounded-DEFAULT bg-light-secondary-container px-gutter-md py-gutter-sm text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#new-shipment" class="flex items-center gap-gutter-sm rounded-DEFAULT px-gutter-md py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_box</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Shipment</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-gutter-sm rounded-DEFAULT px-gutter-md py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="pt-gutter-md border-t border-light-outline-variant/40 flex items-center gap-gutter-sm px-gutter-xs">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">MK</span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Maya Kim</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Dispatch Lead</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Shipment Dashboard</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Live transit visibility, carrier ETAs, and delivery exceptions across active lanes.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-DEFAULT bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">New Shipment</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top: 4 Summary Cards -->
+        <section aria-label="Shipment summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Card 1: Total shipments -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-filter-card="all" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/40">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Total shipments</h2>
+              <span class="inline-flex items-center justify-center rounded-DEFAULT bg-light-secondary-container p-gutter-sm text-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">1,284</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Active fleet</span>
+            </div>
+          </article>
+
+          <!-- Card 2: On time -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-filter-card="On time" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/40">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">On time</h2>
+              <span class="inline-flex items-center justify-center rounded-DEFAULT bg-status-ontime-bg p-gutter-sm text-status-ontime-text">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">1,142</p>
+              <span class="font-body text-body-sm text-status-ontime-text tabular-nums" data-design-text-token="body-sm">88.9%</span>
+            </div>
+          </article>
+
+          <!-- Card 3: At risk -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-filter-card="At risk" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/40">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">At risk</h2>
+              <span class="inline-flex items-center justify-center rounded-DEFAULT bg-status-atrisk-bg p-gutter-sm text-status-atrisk-text">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">89</p>
+              <span class="font-body text-body-sm text-status-atrisk-text tabular-nums" data-design-text-token="body-sm">6.9%</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Delayed -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-filter-card="Delayed" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low/40">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Delayed</h2>
+              <span class="inline-flex items-center justify-center rounded-DEFAULT bg-status-delayed-bg p-gutter-sm text-status-delayed-text">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">53</p>
+              <span class="font-body text-body-sm text-status-delayed-text tabular-nums" data-design-text-token="body-sm">4.1%</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Below: Searchable, Filterable Shipments Table -->
+        <section aria-label="Shipments table" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm overflow-hidden">
+          <!-- Table Toolbar -->
+          <div class="p-gutter-lg border-b border-light-outline-variant/60 flex flex-col gap-gutter-md">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+              <!-- Searchbar -->
+              <!-- COMPONENT: searchbar-standard -->
+              <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-full md:max-w-sm">
+                <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+                <input id="shipment-search" type="search" aria-label="Search shipments" placeholder="Search tracking ID, route, or carrier..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </form>
+
+              <!-- Carrier Filter + Count -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <label for="carrier-filter" class="sr-only">Filter by carrier</label>
+                <select id="carrier-filter" aria-label="Filter by carrier" class="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">All carriers</option>
+                  <option value="FedEx Freight">FedEx Freight</option>
+                  <option value="UPS Supply Chain">UPS Supply Chain</option>
+                  <option value="DHL Express">DHL Express</option>
+                  <option value="Maersk Line">Maersk Line</option>
+                  <option value="XPO Logistics">XPO Logistics</option>
+                </select>
+                <span id="shipment-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums px-gutter-xs" data-design-text-token="body-sm">Showing 10 of 10</span>
+              </div>
+            </div>
+
+            <!-- Status Filter Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by status">
+              <!-- COMPONENT: chip-action -->
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-status-filter="all" aria-pressed="true" type="button" class="status-filter-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-xs text-light-on-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">All</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter-unselected -->
+              <button data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" data-status-filter="On time" aria-pressed="false" type="button" class="status-filter-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                <span class="h-2 w-2 rounded-full bg-status-ontime-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">On time</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter-unselected -->
+              <button data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" data-status-filter="At risk" aria-pressed="false" type="button" class="status-filter-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                <span class="h-2 w-2 rounded-full bg-status-atrisk-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">At risk</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter-unselected -->
+              <button data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" data-status-filter="Delayed" aria-pressed="false" type="button" class="status-filter-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                <span class="h-2 w-2 rounded-full bg-status-delayed-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Delayed</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter-unselected -->
+              <button data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" data-status-filter="Delivered" aria-pressed="false" type="button" class="status-filter-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                <span class="h-2 w-2 rounded-full bg-status-delivered-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Delivered</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Data Table -->
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Tracking ID</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Route</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Carrier</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">ETA</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Promised date</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Status</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="shipments-tbody" class="divide-y divide-light-outline-variant/40">
+                <!-- Row 1 -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="On time" data-carrier="FedEx Freight" data-search="TW-849201 Los Angeles, CA Chicago, IL FedEx Freight">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-849201</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Los Angeles, CA → Chicago, IL</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">FedEx Freight</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 16, 14:30</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 16, 17:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-ontime -->
+                    <span data-component-id="chip-status-ontime" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-ontime-bg px-gutter-sm py-gutter-xs text-status-ontime-text">
+                      <span class="h-2 w-2 rounded-full bg-status-ontime-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">On time</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 2 (SIMULATED, At risk) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="At risk" data-carrier="UPS Supply Chain" data-search="TW-849188 Newark, NJ Atlanta, GA UPS Supply Chain SIMULATED">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-849188</span>
+                      <!-- COMPONENT: chip-tag-simulated -->
+                      <span data-component-id="chip-tag-simulated" data-component-type="chip" data-component-variant="tag" class="inline-flex items-center rounded-sm bg-tag-simulated-bg px-gutter-sm py-gutter-xs text-tag-simulated-text">
+                        <span class="font-label text-label-sm tracking-wider" data-design-text-token="label-sm">SIMULATED</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Newark, NJ → Atlanta, GA</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">UPS Supply Chain</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 16, 19:45</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 16, 18:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-atrisk -->
+                    <span data-component-id="chip-status-atrisk" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-atrisk-bg px-gutter-sm py-gutter-xs text-status-atrisk-text">
+                      <span class="h-2 w-2 rounded-full bg-status-atrisk-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">At risk</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 3 (Delayed) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="Delayed" data-carrier="Maersk Line" data-search="TW-849154 Rotterdam, NL Savannah, GA Maersk Line">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-849154</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Rotterdam, NL → Savannah, GA</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Maersk Line</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 18, 09:15</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 16, 12:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-delayed -->
+                    <span data-component-id="chip-status-delayed" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-delayed-bg px-gutter-sm py-gutter-xs text-status-delayed-text">
+                      <span class="h-2 w-2 rounded-full bg-status-delayed-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Delayed</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 4 (Delivered) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="Delivered" data-carrier="DHL Express" data-search="TW-849112 Frankfurt, DE Boston, MA DHL Express">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-849112</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Frankfurt, DE → Boston, MA</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">DHL Express</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 15, 11:20</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 15, 16:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-delivered -->
+                    <span data-component-id="chip-status-delivered" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-delivered-bg px-gutter-sm py-gutter-xs text-status-delivered-text">
+                      <span class="h-2 w-2 rounded-full bg-status-delivered-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Delivered</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 5 (SIMULATED, On time) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="On time" data-carrier="XPO Logistics" data-search="TW-849095 Dallas, TX Denver, CO XPO Logistics SIMULATED">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-849095</span>
+                      <!-- COMPONENT: chip-tag-simulated -->
+                      <span data-component-id="chip-tag-simulated" data-component-type="chip" data-component-variant="tag" class="inline-flex items-center rounded-sm bg-tag-simulated-bg px-gutter-sm py-gutter-xs text-tag-simulated-text">
+                        <span class="font-label text-label-sm tracking-wider" data-design-text-token="label-sm">SIMULATED</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Dallas, TX → Denver, CO</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">XPO Logistics</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 17, 08:00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 17, 12:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-ontime -->
+                    <span data-component-id="chip-status-ontime" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-ontime-bg px-gutter-sm py-gutter-xs text-status-ontime-text">
+                      <span class="h-2 w-2 rounded-full bg-status-ontime-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">On time</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 6 (On time) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="On time" data-carrier="FedEx Freight" data-search="TW-849072 Seattle, WA Phoenix, AZ FedEx Freight">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-849072</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Seattle, WA → Phoenix, AZ</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">FedEx Freight</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 17, 15:10</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 17, 18:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-ontime -->
+                    <span data-component-id="chip-status-ontime" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-ontime-bg px-gutter-sm py-gutter-xs text-status-ontime-text">
+                      <span class="h-2 w-2 rounded-full bg-status-ontime-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">On time</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 7 (SIMULATED, Delayed) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="Delayed" data-carrier="DHL Express" data-search="TW-849041 Shanghai, CN Long Beach, CA DHL Express SIMULATED">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-849041</span>
+                      <!-- COMPONENT: chip-tag-simulated -->
+                      <span data-component-id="chip-tag-simulated" data-component-type="chip" data-component-variant="tag" class="inline-flex items-center rounded-sm bg-tag-simulated-bg px-gutter-sm py-gutter-xs text-tag-simulated-text">
+                        <span class="font-label text-label-sm tracking-wider" data-design-text-token="label-sm">SIMULATED</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Shanghai, CN → Long Beach, CA</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">DHL Express</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 19, 10:00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 17, 14:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-delayed -->
+                    <span data-component-id="chip-status-delayed" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-delayed-bg px-gutter-sm py-gutter-xs text-status-delayed-text">
+                      <span class="h-2 w-2 rounded-full bg-status-delayed-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Delayed</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 8 (At risk) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="At risk" data-carrier="UPS Supply Chain" data-search="TW-849019 Memphis, TN Columbus, OH UPS Supply Chain">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-849019</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Memphis, TN → Columbus, OH</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">UPS Supply Chain</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 16, 21:15</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 16, 20:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-atrisk -->
+                    <span data-component-id="chip-status-atrisk" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-atrisk-bg px-gutter-sm py-gutter-xs text-status-atrisk-text">
+                      <span class="h-2 w-2 rounded-full bg-status-atrisk-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">At risk</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 9 (Delivered) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="Delivered" data-carrier="XPO Logistics" data-search="TW-848994 Austin, TX Nashville, TN XPO Logistics">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-848994</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Austin, TX → Nashville, TN</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">XPO Logistics</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 15, 09:40</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 15, 13:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-delivered -->
+                    <span data-component-id="chip-status-delivered" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-delivered-bg px-gutter-sm py-gutter-xs text-status-delivered-text">
+                      <span class="h-2 w-2 rounded-full bg-status-delivered-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Delivered</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Row 10 (On time) -->
+                <tr class="shipment-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-status="On time" data-carrier="Maersk Line" data-search="TW-848970 Vancouver, BC Oakland, CA Maersk Line">
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">TW-848970</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Vancouver, BC → Oakland, CA</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Maersk Line</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Dec 18, 07:00</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 18, 11:00</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <!-- COMPONENT: chip-status-ontime -->
+                    <span data-component-id="chip-status-ontime" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-ontime-bg px-gutter-sm py-gutter-xs text-status-ontime-text">
+                      <span class="h-2 w-2 rounded-full bg-status-ontime-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">On time</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Empty Filter State -->
+            <div id="empty-state" hidden class="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">search_off</span>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">No matching shipments</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Try clearing your search query or switching the status filter.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const sidebar = document.getElementById('sidebar');
+      if (mobileToggle && sidebar) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden', !isHidden);
+          sidebar.classList.toggle('flex', isHidden);
+          sidebar.classList.toggle('flex-col', isHidden);
+          mobileToggle.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const searchInput = document.getElementById('shipment-search');
+      const carrierFilter = document.getElementById('carrier-filter');
+      const statusButtons = document.querySelectorAll('.status-filter-btn');
+      const summaryCards = document.querySelectorAll('[data-filter-card]');
+      const rows = document.querySelectorAll('.shipment-row');
+      const countLabel = document.getElementById('shipment-count');
+      const emptyState = document.getElementById('empty-state');
+
+      let activeStatus = 'all';
+
+      function setActiveStatusButton(status) {
+        activeStatus = status;
+        statusButtons.forEach(function (btn) {
+          const isMatch = btn.getAttribute('data-status-filter') === status;
+          btn.setAttribute('aria-pressed', String(isMatch));
+          if (isMatch) {
+            btn.className = 'status-filter-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-xs text-light-on-primary transition-colors duration-state-change ease-state-change';
+          } else {
+            btn.className = 'status-filter-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface';
+          }
+        });
+        applyFilters();
+      }
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const carrier = carrierFilter ? carrierFilter.value : 'all';
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+          const rowStatus = row.getAttribute('data-status');
+          const rowCarrier = row.getAttribute('data-carrier');
+          const rowSearch = (row.getAttribute('data-search') || '').toLowerCase();
+
+          const matchesStatus = activeStatus === 'all' || rowStatus === activeStatus;
+          const matchesCarrier = carrier === 'all' || rowCarrier === carrier;
+          const matchesQuery = !query || rowSearch.indexOf(query) !== -1;
+
+          const show = matchesStatus && matchesCarrier && matchesQuery;
+          row.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        if (countLabel) {
+          countLabel.textContent = 'Showing ' + visibleCount + ' of ' + rows.length;
+        }
+        if (emptyState) {
+          emptyState.hidden = visibleCount > 0;
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (carrierFilter) carrierFilter.addEventListener('change', applyFilters);
+
+      statusButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveStatusButton(btn.getAttribute('data-status-filter'));
+        });
+      });
+
+      summaryCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const targetStatus = card.getAttribute('data-filter-card');
+          setActiveStatusButton(targetStatus);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

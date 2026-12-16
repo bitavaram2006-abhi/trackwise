@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackWise — Shipment TW-849188</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-ontime-bg': '#ECFDF5',
+        'status-ontime-text': '#065F46',
+        'status-ontime-dot': '#10B981',
+        'status-atrisk-bg': '#FFFBEB',
+        'status-atrisk-text': '#92400E',
+        'status-atrisk-dot': '#F59E0B',
+        'status-delayed-bg': '#FEF2F2',
+        'status-delayed-text': '#991B1B',
+        'status-delayed-dot': '#EF4444',
+        'status-delivered-bg': '#EFF6FF',
+        'status-delivered-text': '#1E40AF',
+        'status-delivered-dot': '#3B82F6',
+        'tag-simulated-bg': '#F3F4F6',
+        'tag-simulated-text': '#4B5563',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2DFFF',
+        'light-on-secondary-container': '#140F54',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCC',
+        'light-on-tertiary-container': '#351000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B24',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DCD8E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FF',
+        'light-surface-container': '#F0ECF9',
+        'light-surface-container-high': '#EAE6F4',
+        'light-surface-container-highest': '#E4E1EE',
+        'light-on-surface': '#1B1B24',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFC',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13121B',
+        'dark-on-background': '#E4E1EE',
+        'dark-surface': '#13121B',
+        'dark-surface-dim': '#13121B',
+        'dark-surface-bright': '#393842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1B1B24',
+        'dark-surface-container': '#1F1F28',
+        'dark-surface-container-high': '#2A2933',
+        'dark-surface-container-highest': '#35343E',
+        'dark-on-surface': '#E4E1EE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#E4E1EE',
+        'dark-inverse-on-surface': '#302F39',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center rounded-DEFAULT bg-light-primary p-gutter-xs text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+        </span>
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">TrackWise</span>
+      </div>
+      <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" class="inline-flex items-center justify-center rounded-DEFAULT border border-light-outline-variant p-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Sidebar (verbatim shell) -->
+    <aside id="sidebar" class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 p-gutter-lg justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="inline-flex items-center justify-center rounded-DEFAULT bg-light-primary p-gutter-sm text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">TrackWise</span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Control Tower</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/TrackWiseDashboard.html" aria-current="page" class="flex items-center gap-gutter-sm rounded-DEFAULT bg-light-secondary-container px-gutter-md py-gutter-sm text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#new-shipment" class="flex items-center gap-gutter-sm rounded-DEFAULT px-gutter-md py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_box</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Shipment</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-gutter-sm rounded-DEFAULT px-gutter-md py-gutter-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="pt-gutter-md border-t border-light-outline-variant/40 flex items-center gap-gutter-sm px-gutter-xs">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">MK</span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Maya Kim</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Dispatch Lead</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Contextual Back Link + Shipment Header -->
+        <header class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <a href="../dashboard/TrackWiseDashboard.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Back to Dashboard</span>
+            </a>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">UPS Supply Chain · Newark, NJ → Atlanta, GA</span>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+            <!-- Tracking ID + Status Chip -->
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <h1 class="font-mono text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">TW-849188</h1>
+              <!-- COMPONENT: chip-status-atrisk -->
+              <span data-component-id="chip-status-atrisk" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-status-atrisk-bg px-gutter-sm py-gutter-xs text-status-atrisk-text">
+                <span class="h-2 w-2 rounded-full bg-status-atrisk-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">At risk</span>
+              </span>
+              <!-- COMPONENT: chip-tag-simulated -->
+              <span data-component-id="chip-tag-simulated" data-component-type="chip" data-component-variant="tag" class="inline-flex items-center rounded-sm bg-tag-simulated-bg px-gutter-sm py-gutter-xs text-tag-simulated-text">
+                <span class="font-label text-label-sm tracking-wider" data-design-text-token="label-sm">SIMULATED</span>
+              </span>
+            </div>
+
+            <!-- ETA & Promised Date -->
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">ETA</span>
+                <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Dec 16, 19:45</span>
+              </div>
+              <div class="h-8 w-px bg-light-outline-variant/60 hidden sm:block" aria-hidden="true"></div>
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Promised date</span>
+                <span class="font-title text-title-md text-light-on-surface-variant tabular-nums" data-design-text-token="title-md">Dec 16, 18:00</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Two-Column Detail Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column: Vertical Milestone Timeline -->
+          <section aria-label="Shipment milestones" class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <!-- Timeline Header + Actions -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant/40">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Milestones</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Planned vs. actual checkpoints along the corridor.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- COMPONENT: button-secondary -->
+                <button id="btn-paste-update" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm text-light-on-surface shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_paste</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Paste update text</span>
+                </button>
+                <!-- COMPONENT: button-with-icon -->
+                <button id="btn-add-milestone" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-DEFAULT bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Add milestone</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Add / Paste Panel (hidden by default) -->
+            <div id="paste-panel" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+              <label for="paste-textarea" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Paste carrier update or dispatch note</label>
+              <textarea id="paste-textarea" rows="2" placeholder="e.g. Departed Roanoke hub at 13:15 EST, en route to Charlotte..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+              <div class="flex justify-end gap-gutter-sm">
+                <button id="cancel-paste" type="button" class="rounded-DEFAULT px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container">Cancel</button>
+                <button id="apply-paste" type="button" class="rounded-DEFAULT bg-light-primary px-gutter-md py-gutter-xs font-label text-label-md text-light-on-primary">Parse &amp; log</button>
+              </div>
+            </div>
+
+            <!-- Vertical Timeline List -->
+            <ol id="milestone-list" class="relative flex flex-col gap-gutter-lg">
+              <!-- Milestone 1: Completed On Time (Manual) -->
+              <li class="relative flex gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-status-ontime-bg text-status-ontime-text border border-status-ontime-dot/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </span>
+                  <div class="w-px flex-1 bg-light-outline-variant/60 mt-gutter-xs" aria-hidden="true"></div>
+                </div>
+                <div class="flex-1 pb-gutter-xs flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Picked up at origin — Newark, NJ</h3>
+                    <span class="inline-flex items-center rounded-sm bg-light-secondary-container px-gutter-sm py-gutter-xs text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant">
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Planned: Dec 15, 08:30</span>
+                    <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">Actual: Dec 15, 08:25</span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Milestone 2: Late +45 min (Manual) -->
+              <li class="relative flex gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-status-atrisk-bg text-status-atrisk-text border border-status-atrisk-dot/40">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                  </span>
+                  <div class="w-px flex-1 bg-light-outline-variant/60 mt-gutter-xs" aria-hidden="true"></div>
+                </div>
+                <div class="flex-1 pb-gutter-xs flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Departed sort facility — Harrisburg, PA</h3>
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="inline-flex items-center rounded-full bg-status-atrisk-bg px-gutter-sm py-gutter-xs text-status-atrisk-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+45 min</span>
+                      <span class="inline-flex items-center rounded-sm bg-light-secondary-container px-gutter-sm py-gutter-xs text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant">
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Planned: Dec 15, 16:00</span>
+                    <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">Actual: Dec 15, 16:45</span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Milestone 3: Late +75 min (Simulated - Current) -->
+              <li class="relative flex gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-light-primary text-light-on-primary shadow-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_shipping</span>
+                  </span>
+                  <div class="w-px flex-1 bg-light-outline-variant/60 mt-gutter-xs" aria-hidden="true"></div>
+                </div>
+                <div class="flex-1 pb-gutter-xs flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Arrived at regional hub — Roanoke, VA</h3>
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="inline-flex items-center rounded-full bg-status-delayed-bg px-gutter-sm py-gutter-xs text-status-delayed-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+75 min</span>
+                      <span class="inline-flex items-center rounded-sm bg-tag-simulated-bg px-gutter-sm py-gutter-xs text-tag-simulated-text font-label text-label-sm" data-design-text-token="label-sm">Simulated</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant">
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Planned: Dec 16, 06:30</span>
+                    <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">Actual: Dec 16, 07:45</span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Milestone 4: Upcoming +105 min projected (Simulated) -->
+              <li class="relative flex gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">route</span>
+                  </span>
+                  <div class="w-px flex-1 bg-light-outline-variant/60 mt-gutter-xs" aria-hidden="true"></div>
+                </div>
+                <div class="flex-1 pb-gutter-xs flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Linehaul transit — Charlotte, NC</h3>
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="inline-flex items-center rounded-full bg-status-atrisk-bg px-gutter-sm py-gutter-xs text-status-atrisk-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+90 min</span>
+                      <span class="inline-flex items-center rounded-sm bg-tag-simulated-bg px-gutter-sm py-gutter-xs text-tag-simulated-text font-label text-label-sm" data-design-text-token="label-sm">Simulated</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant">
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Planned: Dec 16, 12:30</span>
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Est. actual: Dec 16, 14:00</span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Milestone 5: Final Delivery (Simulated) -->
+              <li class="relative flex gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+                  </span>
+                </div>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Final delivery — Atlanta, GA</h3>
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="inline-flex items-center rounded-full bg-status-delayed-bg px-gutter-sm py-gutter-xs text-status-delayed-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+105 min</span>
+                      <span class="inline-flex items-center rounded-sm bg-tag-simulated-bg px-gutter-sm py-gutter-xs text-tag-simulated-text font-label text-label-sm" data-design-text-token="label-sm">Simulated</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant">
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Promised: Dec 16, 18:00</span>
+                    <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Est. actual: Dec 16, 19:45</span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Right Column: Map Card + AI Delay Insight Card -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- Map Card -->
+            <section aria-label="Route map" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative bg-light-surface-container-low p-gutter-md">
+                <svg viewBox="0 0 440 220" class="w-full h-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant/40" role="img" aria-label="Corridor map from Newark, NJ to Atlanta, GA">
+                  <!-- Subtle grid lines -->
+                  <g stroke="#E3E0F4" stroke-width="1">
+                    <line x1="0" y1="55" x2="440" y2="55"></line>
+                    <line x1="0" y1="110" x2="440" y2="110"></line>
+                    <line x1="0" y1="165" x2="440" y2="165"></line>
+                    <line x1="110" y1="0" x2="110" y2="220"></line>
+                    <line x1="220" y1="0" x2="220" y2="220"></line>
+                    <line x1="330" y1="0" x2="330" y2="220"></line>
+                  </g>
+                  <!-- Completed route leg -->
+                  <path d="M 365 44 Q 315 62 285 78 T 210 124" fill="none" stroke="#3525CD" stroke-width="3.5" stroke-linecap="round"></path>
+                  <!-- Remaining projected route leg -->
+                  <path d="M 210 124 Q 155 152 135 162 T 75 184" fill="none" stroke="#ACAAB6" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"></path>
+
+                  <!-- Origin: Newark, NJ -->
+                  <circle cx="365" cy="44" r="6" fill="#10B981" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <text x="355" y="32" text-anchor="end" fill="#1B1B24" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">Newark, NJ</text>
+
+                  <!-- Hub: Harrisburg, PA -->
+                  <circle cx="285" cy="78" r="5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <text x="295" y="95" text-anchor="start" fill="#464555" font-family="Instrument Sans, sans-serif" font-size="10">Harrisburg, PA</text>
+
+                  <!-- Current Milestone: Roanoke, VA -->
+                  <circle cx="210" cy="124" r="12" fill="#E2DFFF"></circle>
+                  <circle cx="210" cy="124" r="6.5" fill="#3525CD" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <text x="224" y="128" text-anchor="start" fill="#3525CD" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">Roanoke, VA</text>
+
+                  <!-- Destination: Atlanta, GA -->
+                  <circle cx="75" cy="184" r="6" fill="#FFFFFF" stroke="#464555" stroke-width="2.5"></circle>
+                  <text x="88" y="188" text-anchor="start" fill="#1B1B24" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">Atlanta, GA</text>
+                </svg>
+              </div>
+              <div class="px-gutter-lg py-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">Milestone-based position, not live GPS</span>
+                </div>
+                <span class="font-label text-label-md text-light-primary tabular-nums" data-design-text-token="label-md">58% complete</span>
+              </div>
+            </section>
+
+            <!-- AI Delay Insight Card -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center rounded-DEFAULT bg-light-secondary-container p-gutter-sm text-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">AI delay insight</h2>
+                </div>
+                <span class="font-label text-label-sm text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">+105 min risk</span>
+              </header>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Winter weather congestion along I-81 near Harrisburg added 45 minutes at sortation, compounding into a 75-minute late arrival at Roanoke. Current linehaul pace puts final delivery at 19:45, 1h 45m past the 18:00 promised window.
+              </p>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Suggested actions</h3>
+                <ul class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <li class="flex items-start gap-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-sm" data-design-text-token="body-sm">Notify Atlanta receiving dock of the updated 19:45 ETA.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-sm" data-design-text-token="body-sm">Request priority bay unload at Charlotte cross-dock to recover 25 min.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Drafted Message Preview (toggled by button) -->
+              <div id="draft-message-box" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Customer message draft</span>
+                <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                  Hi team, shipment TW-849188 (Newark → Atlanta) is experiencing transit delays due to I-81 weather congestion. Updated ETA is Dec 16 at 19:45 EST. We have requested priority unloading to minimize impact.
+                </p>
+              </div>
+
+              <footer class="flex items-center justify-end pt-gutter-xs">
+                <!-- COMPONENT: button-with-icon -->
+                <button id="btn-draft-message" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-DEFAULT bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">mail</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Draft customer message</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const sidebar = document.getElementById('sidebar');
+      if (mobileToggle && sidebar) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden', !isHidden);
+          sidebar.classList.toggle('flex', isHidden);
+          sidebar.classList.toggle('flex-col', isHidden);
+          mobileToggle.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const pasteBtn = document.getElementById('btn-paste-update');
+      const pastePanel = document.getElementById('paste-panel');
+      const cancelPaste = document.getElementById('cancel-paste');
+      const applyPaste = document.getElementById('apply-paste');
+      const pasteTextarea = document.getElementById('paste-textarea');
+      const milestoneList = document.getElementById('milestone-list');
+
+      if (pasteBtn && pastePanel) {
+        pasteBtn.addEventListener('click', function () {
+          pastePanel.hidden = !pastePanel.hidden;
+        });
+      }
+      if (cancelPaste && pastePanel) {
+        cancelPaste.addEventListener('click', function () {
+          pastePanel.hidden = true;
+        });
+      }
+      if (applyPaste && pasteTextarea && pastePanel && milestoneList) {
+        applyPaste.addEventListener('click', function () {
+          const text = pasteTextarea.value.trim();
+          if (text) {
+            const li = document.createElement('li');
+            li.className = 'relative flex gap-gutter-md';
+            li.innerHTML =
+              '<div class="flex flex-col items-center">' +
+                '<span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-light-secondary-container text-light-primary"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span></span>' +
+                '<div class="w-px flex-1 bg-light-outline-variant/60 mt-gutter-xs" aria-hidden="true"></div>' +
+              '</div>' +
+              '<div class="flex-1 pb-gutter-xs flex flex-col gap-gutter-xs">' +
+                '<div class="flex flex-wrap items-center justify-between gap-gutter-sm">' +
+                  '<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md"></h3>' +
+                  '<span class="inline-flex items-center rounded-sm bg-light-secondary-container px-gutter-sm py-gutter-xs text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Manual</span>' +
+                '</div>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Logged just now</span>' +
+              '</div>';
+            li.querySelector('h3').textContent = text;
+            milestoneList.insertBefore(li, milestoneList.firstChild);
+            pasteTextarea.value = '';
+          }
+          pastePanel.hidden = true;
+        });
+      }
+
+      const addMilestoneBtn = document.getElementById('btn-add-milestone');
+      if (addMilestoneBtn && pastePanel && pasteTextarea) {
+        addMilestoneBtn.addEventListener('click', function () {
+          pastePanel.hidden = false;
+          pasteTextarea.focus();
+        });
+      }
+
+      const draftBtn = document.getElementById('btn-draft-message');
+      const draftBox = document.getElementById('draft-message-box');
+      if (draftBtn && draftBox) {
+        draftBtn.addEventListener('click', function () {
+          draftBox.hidden = !draftBox.hidden;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
