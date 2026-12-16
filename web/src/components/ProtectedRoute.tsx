@@ -1,9 +1,15 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
+import { useSettings } from '../context/useSettings';
 
 export function ProtectedRoute() {
   const { user, loading } = useAuth();
+  const { requireLogin } = useSettings();
   const location = useLocation();
+
+  if (!requireLogin) {
+    return <Outlet />;
+  }
 
   if (loading) {
     return (

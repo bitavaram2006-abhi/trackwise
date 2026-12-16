@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
+import { useSettings } from '../context/useSettings';
 
 const navItems = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/shipments/new', label: 'New Shipment', end: false },
   { to: '/analytics', label: 'Analytics', end: false },
+  { to: '/about', label: 'Tech & Team', end: false },
+  { to: '/settings', label: 'Settings', end: false },
 ];
 
 export function AppLayout() {
   const { user, logout } = useAuth();
+  const { darkMode, toggleDarkMode } = useSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSignOut = async () => {
@@ -75,35 +79,53 @@ export function AppLayout() {
           ))}
         </nav>
 
-        <div className="border-t border-[#E4E1EE] p-4">
-          {user && (
-            <div className="mb-3 flex items-center gap-3">
-              {user.photoURL ? (
-                <img
-                  src={user.photoURL}
-                  alt={user.displayName ?? 'User'}
-                  className="h-9 w-9 rounded-full border border-[#E4E1EE] object-cover"
-                />
-              ) : (
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E2DFFF] text-xs font-semibold text-[#3525CD]">
-                  {(user.displayName ?? user.email ?? 'U').slice(0, 2).toUpperCase()}
-                </div>
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-[#1B1B24]">
-                  {user.displayName ?? 'Signed in'}
-                </p>
-                <p className="truncate text-xs text-[#777587]">{user.email}</p>
-              </div>
-            </div>
-          )}
+        <div className="space-y-3 border-t border-[#E4E1EE] p-4">
           <button
             type="button"
-            onClick={handleSignOut}
-            className="w-full rounded-xl border border-[#E4E1EE] bg-white px-3 py-2 text-xs font-medium text-[#464555] transition-colors hover:bg-[#F5F2FF]"
+            onClick={toggleDarkMode}
+            className="flex w-full items-center justify-between rounded-xl border border-[#E4E1EE] bg-[#FCF8FF] px-3 py-2 text-xs font-medium text-[#464555] transition-colors hover:bg-[#F5F2FF]"
           >
-            Sign out
+            <span>{darkMode ? 'Dark mode: On' : 'Dark mode: Off'}</span>
+            <span>{darkMode ? '☾' : '☀'}</span>
           </button>
+
+          {user ? (
+            <>
+              <div className="flex items-center gap-3">
+                {user.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt={user.displayName ?? 'User'}
+                    className="h-9 w-9 rounded-full border border-[#E4E1EE] object-cover"
+                  />
+                ) : (
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E2DFFF] text-xs font-semibold text-[#3525CD]">
+                    {(user.displayName ?? user.email ?? 'U').slice(0, 2).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-[#1B1B24]">
+                    {user.displayName ?? 'Signed in'}
+                  </p>
+                  <p className="truncate text-xs text-[#777587]">{user.email}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="w-full rounded-xl border border-[#E4E1EE] bg-white px-3 py-2 text-xs font-medium text-[#464555] transition-colors hover:bg-[#F5F2FF]"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              className="block w-full rounded-xl border border-[#E4E1EE] bg-white px-3 py-2 text-center text-xs font-medium text-[#3525CD] transition-colors hover:bg-[#F5F2FF]"
+            >
+              Sign in (Guest mode)
+            </Link>
+          )}
         </div>
       </aside>
 
@@ -118,7 +140,14 @@ export function AppLayout() {
             Menu
           </button>
           <span className="text-base font-bold text-[#1B1B24]">TrackWise</span>
-          <span className="w-14" />
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label="Toggle dark mode"
+            className="rounded-lg border border-[#E4E1EE] px-2.5 py-1 text-xs font-medium text-[#464555]"
+          >
+            {darkMode ? '☾' : '☀'}
+          </button>
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">

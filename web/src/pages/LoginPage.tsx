@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
+import { useSettings } from '../context/useSettings';
 
 export function LoginPage() {
   const { user, loading, signInWithGoogle } = useAuth();
+  const { allowGoogleSignIn, requireLogin } = useSettings();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -17,6 +19,7 @@ export function LoginPage() {
   }
 
   const handleGoogleLogin = async () => {
+    if (!allowGoogleSignIn) return;
     setError(null);
     setSubmitting(true);
     try {
@@ -32,27 +35,33 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-[#F5F2FF] px-4">
+      <div className="w-full max-w-md rounded-2xl border border-[#E4E1EE] bg-white p-8 shadow-sm">
         <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-base font-bold text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3525CD] text-base font-bold text-white">
             TW
           </span>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">TrackWise</h1>
-            <p className="text-sm text-slate-500">
+            <h1 className="text-xl font-semibold text-[#1B1B24]">TrackWise</h1>
+            <p className="text-sm text-[#777587]">
               Shipment Tracking &amp; Delay Management
             </p>
           </div>
         </div>
 
-        <p className="mb-6 text-sm leading-relaxed text-slate-600">
+        <p className="mb-6 text-sm leading-relaxed text-[#464555]">
           Sign in with your Google account to register shipments, record milestones, and
           monitor delivery risk.
         </p>
 
+        {!allowGoogleSignIn && (
+          <div className="mb-4 rounded-xl border border-amber-200 bg-[#FFFBEB] px-4 py-3 text-xs font-medium text-[#92400E]">
+            Google Sign-In is currently disabled in Settings.
+          </div>
+        )}
+
         {error && (
-          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-xl border border-red-200 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]">
             {error}
           </div>
         )}
@@ -60,8 +69,8 @@ export function LoginPage() {
         <button
           type="button"
           onClick={handleGoogleLogin}
-          disabled={loading || submitting}
-          className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+          disabled={loading || submitting || !allowGoogleSignIn}
+          className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#C7C4D8] bg-white px-4 py-3 text-sm font-medium text-[#1B1B24] shadow-2xs transition-colors hover:bg-[#F5F2FF] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -84,11 +93,20 @@ export function LoginPage() {
           {submitting ? 'Signing in...' : 'Continue with Google'}
         </button>
 
-        <div className="mt-6 border-t border-slate-100 pt-5 text-center text-xs text-slate-500">
+        {!requireLogin && (
+          <Link
+            to="/"
+            className="mt-3 flex w-full items-center justify-center rounded-xl bg-[#3525CD] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4F46E5]"
+          >
+            Continue to Dashboard (Guest Access Enabled)
+          </Link>
+        )}
+
+        <div className="mt-6 border-t border-[#E4E1EE] pt-5 text-center text-xs text-[#777587]">
           Have a tracking link?{' '}
           <Link
             to="/track/TW-1001"
-            className="font-medium text-blue-600 hover:underline"
+            className="font-medium text-[#3525CD] hover:underline"
           >
             View public tracking page
           </Link>
