@@ -21,7 +21,7 @@ export function AppLayout() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F5F2FF] text-[#1B1B24]">
+    <div className="flex h-screen overflow-hidden bg-[#F5F2FF] text-[#1B1B24]">
       {mobileMenuOpen && (
         <button
           type="button"
@@ -33,7 +33,7 @@ export function AppLayout() {
 
       {/* Left sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex w-60 flex-col border-r border-[#E4E1EE] bg-white transition-transform duration-200 md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-60 flex-col overflow-y-auto border-r border-[#E4E1EE] bg-white transition-transform duration-200 md:static md:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -59,7 +59,7 @@ export function AppLayout() {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-2">
+        <nav className="flex-1 space-y-1 px-3 py-2 overflow-y-auto">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -130,7 +130,7 @@ export function AppLayout() {
       </aside>
 
       {/* Main content */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex h-16 items-center justify-between border-b border-[#E4E1EE] bg-white px-4 md:hidden">
           <button
             type="button"
@@ -150,7 +150,7 @@ export function AppLayout() {
           </button>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <div className="mx-auto max-w-6xl">
             <Outlet />
           </div>
