@@ -11,6 +11,7 @@ import type { SeedResult } from '../lib/seed';
 import { listShipments } from '../lib/shipments';
 import type { Shipment, ShipmentStatus } from '../lib/types';
 import { formatShortDateTime } from '../utils/formatters';
+import { clearAllShipments } from '../lib/clearData';
 
 type StatusFilter = 'ALL' | ShipmentStatus;
 
@@ -37,6 +38,7 @@ export function DashboardPage() {
   const [carrierFilter, setCarrierFilter] = useState('ALL');
 
   const [seeding, setSeeding] = useState(false);
+  const [clearing, setClearing] = useState(false);
   const [seedMessage, setSeedMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -125,6 +127,24 @@ export function DashboardPage() {
       },
     });
   };
+  const onClearData = async () => {
+  const ok = window.confirm(
+    'This will delete ALL shipments and their milestones. This cannot be undone. Continue?',
+  );
+  if (!ok) return;
+
+  setClearing(true);
+  setSeedMessage(null);
+  try {
+    const removed = await clearAllShipments();
+    setSeedMessage(`Cleared ${removed} shipments. You can now create your own data.`);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    setSeedMessage(`Clear data error: ${message}`);
+  } finally {
+    setClearing(false);
+  }
+};
 
   return (
     <div className="space-y-6">
@@ -149,10 +169,18 @@ export function DashboardPage() {
           <button
             type="button"
             onClick={onLoadDemoData}
-            disabled={seeding}
+            disabled={seeding || clearing}
             className="inline-flex items-center justify-center rounded-xl border border-[#C7C4D8] bg-white px-4 py-2.5 text-sm font-semibold text-[#1B1B24] shadow-2xs transition-colors hover:bg-[#F0ECF9] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {seeding ? 'Loading demo...' : 'Load demo data'}
+          </button>
+          <button
+            type="button"
+            onClick={onClearData}
+            disabled={clearing || seeding}
+            className="inline-flex items-center justify-center rounded-xl border border-red-300 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 shadow-2xs transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {clearing ? 'Clearing...' : 'Clear loaded data'}
           </button>
           <Link
             to="/shipments/new"
