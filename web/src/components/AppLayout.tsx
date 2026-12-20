@@ -39,9 +39,11 @@ export function AppLayout() {
       >
         <div className="flex h-18 items-center justify-between px-5">
           <Link to="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3525CD] text-sm font-bold text-white shadow-xs">
-              TW
-            </span>
+            <img
+              src="/logo.svg"
+              alt="TrackWise logo"
+              className="h-9 w-9 rounded-xl object-contain"
+            />
             <div>
               <span className="block text-base leading-tight font-bold tracking-tight text-[#1B1B24]">
                 TrackWise

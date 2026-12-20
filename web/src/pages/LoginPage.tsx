@@ -38,9 +38,11 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#F5F2FF] px-4">
       <div className="w-full max-w-md rounded-2xl border border-[#E4E1EE] bg-white p-8 shadow-sm">
         <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3525CD] text-base font-bold text-white">
-            TW
-          </span>
+          <img
+              src="/logo.svg"
+              alt="TrackWise logo"
+              className="h-9 w-9 rounded-xl object-contain"
+            />
           <div>
             <h1 className="text-xl font-semibold text-[#1B1B24]">TrackWise</h1>
             <p className="text-sm text-[#777587]">
