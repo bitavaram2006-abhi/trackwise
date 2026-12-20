@@ -281,4 +281,4 @@ No GPS hardware; do not claim simulated tracking is live.
 
 ## License
 
-`ADD_LICENSE` (for example MIT)
+`This project is licensed under the MIT License. See the [LICENSE](LICENSE) file.`
