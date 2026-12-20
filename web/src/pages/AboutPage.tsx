@@ -7,6 +7,9 @@ interface TechEntry {
 interface TeamMember {
   name: string;
   rollNo: string;
+  email: string;
+  phone: string;    
+  phoneLabel: string;  
 }
 
 const TECHNOLOGIES: TechEntry[] = [
@@ -53,10 +56,10 @@ const TECHNOLOGIES: TechEntry[] = [
 ];
 
 const TEAM_MEMBERS: TeamMember[] = [
-  { name: 'Bitavaram Abhinav Sai', rollNo: '247y1a05b8' },
-  { name: 'Girod Manoj Kumar', rollNo: '247y1a05k6' },
-  { name: 'Sandkatlawar SaiKiran', rollNo: '247y1a599' },
-  { name: 'Mohd Fiaz', rollNo: '247y1a05k7' },
+  { name: 'Bitavaram Abhinav Sai', rollNo: '247y1a05b8', email: 'bitavaram2006@gmail.com', phone: '+919640659007', phoneLabel: 'Call' },
+  { name: 'Girod Manoj Kumar', rollNo: '247y1a05k6', email: 'manojgirod@gmail.com', phone: '+916305916452', phoneLabel: 'Call' },
+  { name: 'Sandkatlawar SaiKiran', rollNo: '247y1a599', email: 'sandkatlawarsaikiran@gmail.com', phone: '+918247508082', phoneLabel: 'Call' },
+  { name: 'Mohd Fiaz', rollNo: '247y1a05k7', email: 'mdfaizfaiz@gmail.com', phone: '+918639184869', phoneLabel: 'Call' },
 ];
 
 export function AboutPage() {
@@ -104,6 +107,18 @@ export function AboutPage() {
                   <p className="mt-0.5 font-mono text-xs text-[#777587]">
                     Roll No: {member.rollNo}
                   </p>
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="mt-2 block truncate text-xs font-medium text-[#3525CD] hover:underline"
+                  >
+                    ✉ {member.email}
+                  </a>
+                  <a
+                  href={`tel:${member.phone}`}
+                  className="mt-0.5 block text-xs font-medium text-[#3525CD] hover:underline"
+                  >
+                    ☎ {member.phoneLabel}
+                  </a>
                 </div>
               </div>
             );
